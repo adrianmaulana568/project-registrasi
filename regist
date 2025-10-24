@@ -1,0 +1,32 @@
+const express = require('express');
+const { PrismaClient } = require("../generated/prisma");
+const prisma = new PrismaClient();
+const router = express.Router();
+
+router.get('/', async(req, res) => {
+    const hasildata = await prisma.product.findMany();
+    res.send({
+        hasildata
+    }); 
+})
+
+router.get('/nambah', async (req, res) => {
+    await prisma.product.create({
+        data: {
+            name: "Cilok",
+            price: 50000,
+        }
+    });
+    res.send({
+        msg: "data berhasil ditambahkan"
+    });
+});
+
+// 404 Handler
+router.get('/*path', (req, res) => {
+    res.status(404).send({
+        msg: "not found"
+    });
+})
+
+module.exports = router
